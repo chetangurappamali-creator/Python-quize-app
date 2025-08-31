@@ -1,0 +1,79 @@
+def quiz():
+    correct = 0
+    wrong = 0
+    skip=0
+    
+    print("___________WELCOME TO OUR QUIZ___________\n")
+    print("ARE YOU READY???.......\n")
+    print("Enter any key to start quiz (e.g., press 'yes')")
+    print("If you need to stop quiz press 'no'\n")
+    temp = input(">>> ").lower()
+
+    if temp == "no":
+        print("Quiz stopped here..............") 
+        return  # end function
+    
+    # Questions stored in list of dictionaries
+    questions = [
+        {
+            "question": "Which language is the oldest for computers?",
+            "options": ["a) C language", "b) Python", "c) Java", "d) C++"],
+            "answer": "a"
+        },
+        {
+            "question": "Who is god of cricket in India?",
+            "options": ["a) Virat", "b) Dhoni", "c) Jadeja", "d) Sachin"],
+            "answer": "d"
+        },
+        {
+            "question": "The brain of the computer is?",
+            "options": ["a) Keyboard", "b) Monitor", "c) CPU", "d) Hard-disk"],
+            "answer": "c"
+        },
+        {
+            "question": "Present how many planets are in our solar system?",
+            "options": ["a) 4", "b) 8", "c) 9", "d) Infinite"],
+            "answer": "b"
+        }
+    ]
+    
+    print("\nHow many questions do you need? (1 to 4): ")
+    need = int(input(">>> "))
+    print(" if you want to skip any quition press 'skip' \n then quiz continues next quetions\n")
+    for t in range(need):
+        print(f"\n______________________________________________________")
+        print(f"Q{t+1}. {questions[t]['question']}")
+        for opt in questions[t]["options"]:
+            print(opt, end="\t")
+        print("\n")
+        
+        ans = input("Press {a / b / c / d}: ").lower()
+        
+        if ans == questions[t]["answer"]:
+            print("🎉 Hurray! Correct answer!\n")
+            correct += 1
+            
+        elif ans == "skip":
+            print("you skipped privious quetion\n>>>skipped<<<\n")
+            skip+=1
+            
+        else:
+            print("❌ Wrong answer...\n")
+            wrong += 1
+        
+        print(f"Total correct answers: {correct}")
+        print(f"Total wrong answers: {wrong}")
+        print(f"Total skipped quitions: {skip}\n")
+
+    # Final Score
+    score = (correct / need) * 100
+    print("===================================================")
+    print(f" Your correct answers: {correct}")
+    print(f" Your wrong answers: {wrong}")
+    print(f"Total skipped quitions: {skip}\n")
+    
+    print(f" ✅ Your Score for attempted quetions: {score:.2f}%")
+    print("===================================================")
+
+if __name__ == "__main__":
+    quiz()
